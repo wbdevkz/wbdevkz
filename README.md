@@ -4,6 +4,12 @@
 
 I work on the boundary between business rules and running software. In banking, that has meant designing service boundaries for fraud detection, implementing payment adapters and leading Java development for open APIs.
 
+## Streaming systems
+
+[Pulse · Real-time fraud detection](https://github.com/wbdevkz/fraud-streams) · [Explore the activity map](https://wbdevkz.github.io/fraud-streams/)
+
+Inspect a recorded Kafka Streams run across nine cities. Select an alert to see overlapping rules, compare throughput with p95 latency, and run the live pipeline locally with Java 17.
+
 ## Enterprise AI architecture
 
 [Relay · Multi-agent banking](https://github.com/wbdevkz/multi-agent-banking) · [Explore four synthetic transfers](https://wbdevkz.github.io/multi-agent-banking/)
