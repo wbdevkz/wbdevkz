@@ -6,6 +6,10 @@ I work on the boundary between business rules and running software. In banking, 
 
 ## Enterprise AI architecture
 
+[Relay · Multi-agent banking](https://github.com/wbdevkz/multi-agent-banking) · [Explore four synthetic transfers](https://wbdevkz.github.io/multi-agent-banking/)
+
+Three local Qwen3 roles review activity, context and conflicting evidence. Try TX-404 to see why a missing device record takes precedence over a model suggestion.
+
 [Trace · Enterprise RAG Lab](https://github.com/wbdevkz/enterprise-rag-lab) · [Try the interactive demo](https://wbdevkz.github.io/enterprise-rag-lab/)
 
 Explore three banking scenarios, inspect the cited evidence and remove a source to see how retrieval changes. The browser preview uses recorded answers. The local version runs Qwen3 with PDF ingestion, BM25 and pgvector.
