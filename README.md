@@ -1,0 +1,20 @@
+# Willi Baymler
+
+**Solution architecture · Java & Kotlin · Banking integrations**
+
+I work on the boundary between business rules and running software. In banking, that has meant designing service boundaries for fraud detection, implementing payment adapters and leading Java development for open APIs.
+
+## Start with a design question
+
+| If you are hiring for | Try this exercise | What to inspect |
+|---|---|---|
+| Cloud architecture / Python lead | [Cloud control plane](https://github.com/wbdevkz/cloud-control-plane) | Can concurrent provisioning exceed a CPU quota? |
+| Backend engineering · Go | [Pipeline events](https://github.com/wbdevkz/pipeline-events) | Can late events undo a finished build? |
+| Identity and access · Go | [Access decisions](https://github.com/wbdevkz/access-decisions) | What wins when grants conflict or expire? |
+| Developer platforms · Python | [Review queue](https://github.com/wbdevkz/review-queue) | What happens when eight reviewers claim the same item? |
+| App distribution · Python | [Release channels](https://github.com/wbdevkz/release-channels) | Can a stale deployment overwrite a rollback? |
+| Kubernetes engineering | [Workload reconciler](https://github.com/wbdevkz/workload-reconciler) | How do stale status and shared ownership affect a rollout? |
+| OpenStack storage | [Ceph upgrade planner](https://github.com/wbdevkz/ceph-upgrade-planner) | Which host can safely leave a replica set? |
+| Web engineering management | [Delivery review](https://github.com/wbdevkz/delivery-review) | Which blocked tasks need a conversation today? |
+
+These are independent portfolio exercises developed with Codex using synthetic examples. Each repository includes runnable tests, design notes and limitations. Infrastructure examples simulate decisions locally. No client code or production data is included.
