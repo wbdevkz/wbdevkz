@@ -4,6 +4,12 @@
 
 I work on the boundary between business rules and running software. In banking, that has meant designing service boundaries for fraud detection, implementing payment adapters and leading Java development for open APIs.
 
+## Enterprise AI architecture
+
+[Banking AI triage](https://github.com/wbdevkz/banking-ai-triage) · Java 17, Spring Boot, Kafka, Python and local Qwen3
+
+What happens when Kafka delivers the same payment signal twice, or the case changes while an AI assistant is writing? This exercise separates event processing from a read-only RAG agent. Start with the [broker replay test](https://github.com/wbdevkz/banking-ai-triage/blob/main/src/test/java/demo/BankTest.java) and the [citation checks](https://github.com/wbdevkz/banking-ai-triage/blob/main/agent.py).
+
 ## Start with a design question
 
 | If you are hiring for | Try this exercise | What to inspect |
