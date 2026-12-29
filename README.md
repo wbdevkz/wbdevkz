@@ -1,10 +1,18 @@
 # Willi Baymler
 
-**Solution Architect · Java Engineering Lead · Banking & Enterprise AI**
+**Technology Leadership · Solution Architecture · Banking & Enterprise AI**
+
+Open to CTO, Head of Engineering and Solution Architect roles in fintech. I stay close to the Java systems my teams build.
 
 I build banking services and lead Java teams. At T1, I worked with architects and analysts to define the service boundaries of a bank’s internal fraud detection system. I implemented most of its microservices and coordinated engineering, analysis and DevOps work across a 15-person team.
 
 I also led the technical stream for corporate deposits and Java development for an open API portal. At Sber, I built payment adapters and helped migrate services to a new banking platform.
+
+## A CTO decision in one page
+
+[Read my investment memo](./payments-investment.md) · [Explore delivery risks](https://github.com/wbdevkz/delivery-review)
+
+A payments business loses 15% of its technology budget. Which work gets protected, what gets delayed, and what evidence would change the decision? The memo connects an investment decision to a reproducible payment failure and a release gate.
 
 ## Four decisions you can test
 
