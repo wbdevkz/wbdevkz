@@ -1,67 +1,45 @@
 # Willi Baymler
 
-**Solution Architecture · Java & Kotlin · Technical Leadership · Banking & Fintech · Enterprise AI**
+**Solution Architect · Java Engineering Lead · Banking & Enterprise AI**
 
-I work on the boundary between business rules and running software. In banking, that has meant designing service boundaries for fraud detection, implementing payment adapters and leading Java development for open APIs.
+I build banking services and lead Java teams. At T1, I worked with architects and analysts to define the service boundaries of a bank’s internal fraud detection system. I implemented most of its microservices and coordinated engineering, analysis and DevOps work across a 15-person team.
 
-I like to start design reviews with a failure case. If the caller retries a payment, which component can prove that the first request succeeded? When an AI assistant cites a policy, can a reviewer trace the answer to the document that was in force?
+I also led the technical stream for corporate deposits and Java development for an open API portal. At Sber, I built payment adapters and helped migrate services to a new banking platform.
 
-I’m interested in solution architecture, senior backend engineering and technical lead roles, especially on teams building distributed financial systems or integrating AI into existing products.
+## Four decisions you can test
 
-## Java backend engineering
+These independent demos use synthetic data. Each starts with a failure you can reproduce.
 
-I use Java to make the decisions behind a service explicit. In a payment flow, I want to know who owns the balance, which writes belong in one transaction and what another consumer will see after a retry. Those questions shape the API contract, the storage model and the tests.
+| Try the demo | Change one thing | Inspect the decision |
+| --- | --- | --- |
+| [Concurrent payments](https://wbdevkz.github.io/java-backend-lab/#Debits) | Give eight requests the same key. Only one should debit the wallet. | [Spring transaction](https://github.com/wbdevkz/java-backend-lab/blob/main/src/main/java/lab/Debits.java) · [JUnit tests](https://github.com/wbdevkz/java-backend-lab/blob/main/src/test/java/lab/LabTest.java) |
+| [Enterprise RAG](https://wbdevkz.github.io/enterprise-rag-lab/) | Remove a source in the browser. Then try a valid document ID with a fabricated quote in Java. | [Evidence checks](https://github.com/wbdevkz/enterprise-rag-lab/blob/main/java/Demo.java) |
+| [Fraud detection](https://wbdevkz.github.io/fraud-streams/) | Select an alert on the map and trace which rules fired together. | [Kafka state store](https://github.com/wbdevkz/fraud-streams/blob/main/src/main/java/demo/Detector.java) · [Stream test](https://github.com/wbdevkz/fraud-streams/blob/main/src/test/java/demo/StreamTest.java) |
+| [Multi-agent review](https://wbdevkz.github.io/multi-agent-banking/) | Open TX-404. The missing device record keeps the case incomplete even when an agent suggests a route. | [Routing logic](https://github.com/wbdevkz/multi-agent-banking/blob/main/java/Demo.java) |
 
-**Project stack** · Java 17–21 · Spring Boot · Spring JDBC · Kafka Streams · Maven · JUnit 5 · GitHub Actions
+## Where I draw the system boundary
 
-| Start here | Read the implementation | Verify the behaviour |
-|---|---|---|
-| Concurrent payments | [Wallet row lock and request keys](https://github.com/wbdevkz/java-backend-lab/blob/main/src/main/java/lab/Debits.java) | [Eight workers, one wallet](https://github.com/wbdevkz/java-backend-lab/blob/main/src/test/java/lab/LabTest.java) |
-| Stateful stream processing | [Kafka Streams processor and state store](https://github.com/wbdevkz/fraud-streams/blob/main/src/main/java/demo/Detector.java) | [Stream integration test](https://github.com/wbdevkz/fraud-streams/blob/main/src/test/java/demo/StreamTest.java) |
-| Payment event replay | [Spring Kafka listener and JDBC inbox](https://github.com/wbdevkz/banking-ai-triage/blob/main/src/main/java/demo/Bank.java) | [Duplicate and conflicting signals](https://github.com/wbdevkz/banking-ai-triage/blob/main/src/test/java/demo/BankTest.java) |
+**Payments.** The wallet owns the balance and the record of a successful debit. In the demo, eight independent keys produce three successful debits and five declines. With one shared key, seven callers get the original result. The next design question is how long to retain a key and whether a decline should be replayable.
 
-### Try a concurrency experiment
+**AI review.** A model can rank evidence. The application checks that a quote exists in the cited source and that the case is still current. A human reviewer owns the decision. In the Java examples, you can run these checks without a model or network connection.
 
-[Java Backend Lab](https://github.com/wbdevkz/java-backend-lab) · [Compare two runs](https://wbdevkz.github.io/java-backend-lab/#Debits)
+**Streaming.** The map replays a recorded run across nine cities. Use it to compare throughput and p95 latency, then run the pipeline locally to measure it on your hardware.
 
-Eight requests arrive at once. Switch between a shared request key and independent keys to see how the wallet balance changes. Follow the [transaction boundary](https://github.com/wbdevkz/java-backend-lab/blob/main/src/main/java/lab/Debits.java) into the Spring Boot code and run the concurrency tests locally.
+## Run the Java examples
 
-With one key, seven callers see a replay. With independent keys, three debits succeed and five encounter insufficient funds. The lab records only successful requests. In a production design I would also agree with the client on how long keys live and whether a declined request should ever be retried.
+The browser demos use recorded scenarios. To inspect the checks directly, run this from a clean directory with Git and JDK 17 or 21 installed.
 
-### Streaming systems
+```sh
+git clone https://github.com/wbdevkz/enterprise-rag-lab.git
+cd enterprise-rag-lab/java
+sh run.sh
+```
 
-[Pulse · Real-time fraud detection](https://github.com/wbdevkz/fraud-streams) · [Explore the activity map](https://wbdevkz.github.io/fraud-streams/)
+The same command works inside the `java/` directory of [multi-agent banking](https://github.com/wbdevkz/multi-agent-banking/tree/main/java), [payment policy review](https://github.com/wbdevkz/banking-ai-triage/tree/main/java) and [AI code review](https://github.com/wbdevkz/ai-code-review-java/tree/main/java).
 
-Inspect a recorded Kafka Streams run across nine cities. Select an alert to see overlapping rules, compare throughput with p95 latency, and run the live pipeline locally on the JVM.
+For a Spring Boot example, follow the [Kafka listener and JDBC inbox](https://github.com/wbdevkz/banking-ai-triage/blob/main/src/main/java/demo/Bank.java) into the [duplicate event tests](https://github.com/wbdevkz/banking-ai-triage/blob/main/src/test/java/demo/BankTest.java).
 
-## Enterprise AI architecture
-
-I keep the model’s role narrow. A model can prioritize a finding or select evidence. Java checks which choices are allowed and what should happen when evidence is missing.
-
-| Java implementation | What to try |
-|---|---|
-| [Multi-agent banking](https://github.com/wbdevkz/multi-agent-banking/tree/main/java) | Give the reviewer a valid suggestion while device data is missing. The evidence gap still comes first. |
-| [Enterprise RAG](https://github.com/wbdevkz/enterprise-rag-lab/tree/main/java) | Rank passages with BM25. Reject a fabricated quote even when the document ID is correct. |
-| [Payment policy reviewer](https://github.com/wbdevkz/banking-ai-triage/tree/main/java) | Change the case revision during inference and discard the draft. |
-| [AI code review](https://github.com/wbdevkz/ai-code-review-java/tree/main/java) | Rank findings from a Java patch without passing source lines to the model. |
-
-Run `sh java/run.sh` from any of these four repositories. Each CLI includes offline checks and an optional local model adapter. The larger demos below show the original interfaces and inference pipelines.
-
-### Explore the original demos
-
-[Relay · Multi-agent banking](https://github.com/wbdevkz/multi-agent-banking) · [Explore four synthetic transfers](https://wbdevkz.github.io/multi-agent-banking/)
-
-Three local Qwen3 roles review activity, context and conflicting evidence. Try TX-404 to see why a missing device record takes precedence over a model suggestion.
-
-[Trace · Enterprise RAG Lab](https://github.com/wbdevkz/enterprise-rag-lab) · [Try the interactive demo](https://wbdevkz.github.io/enterprise-rag-lab/)
-
-Explore three banking scenarios, inspect the cited evidence and remove a source to see how retrieval changes. The browser preview uses recorded answers. The local version runs Qwen3 with PDF ingestion, BM25 and pgvector.
-
-[Banking AI triage](https://github.com/wbdevkz/banking-ai-triage) · Java, Spring Boot, Kafka, Python and local Qwen3
-
-What happens when Kafka delivers the same payment signal twice, or the case changes while an AI assistant is writing? This exercise separates event processing from a read-only RAG agent. Start with the [broker replay test](https://github.com/wbdevkz/banking-ai-triage/blob/main/src/test/java/demo/BankTest.java) and the [citation checks](https://github.com/wbdevkz/banking-ai-triage/blob/main/agent.py).
-
-## Start with a design question
+## More engineering projects
 
 Each Java link opens runnable code. The standalone ports focus on a single decision and use in-memory state. Follow the original project for its full interface and storage design. The browser demos replay recorded JVM runs.
 
